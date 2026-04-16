@@ -1,0 +1,51 @@
+---
+title: V2 Production AGI
+emoji: 🤖
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
+# V2 Production AGI
+
+A production-ready agent scaffold with:
+
+- persistent memory (SQLite)
+- intent planning
+- safe tool execution
+- local fallback reasoning
+- optional OpenAI-compatible LLM
+- FastAPI web UI + JSON API
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+uvicorn api.server:app --host 0.0.0.0 --port 7860
+```
+
+## Environment variables
+
+GitHub Secrets (HF Sync için)
+
+- `HF_TOKEN` → Hugging Face write token
+- `HF_USERNAME` → Hugging Face kullanıcı adın (örnek: drridvang3)
+
+Optional environment variables
+
+- `LLM_API_URL`
+- `LLM_API_KEY`
+- `LLM_MODEL`
+- `DATA_DIR`
+- `APP_NAME`
+- `MAX_MEMORY_ITEMS`
+- `REQUEST_TIMEOUT_S`
+- `ENABLE_REFLECTION`
+
+## Deploy
+
+- Hugging Face Spaces → Docker SDK ile
+- GitHub → Bu repo’yu olduğu gibi push’la
+
+Her şey otomatik çalışır.

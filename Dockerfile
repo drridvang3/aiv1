@@ -1,0 +1,10 @@
+APP_NAME=V2 Production AGI
+DATA_DIR=./data
+MAX_MEMORY_ITEMS=12
+REQUEST_TIMEOUT_S=30
+ENABLE_REFLECTION=1
+
+# Optional OpenAI-compatible endpoint
+LLM_API_URL=
+LLM_API_KEY=
+LLM_MODEL=gpt-4o-mini

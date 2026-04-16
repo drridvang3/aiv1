@@ -1,0 +1,41 @@
+name: Sync to Hugging Face
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Create a Hugging Face Space manually first:
+      #   owner: YOUR_HF_USERNAME (örnek: drridvang3)
+      #   name: ai
+      #   SDK: Docker
+      #
+      # GitHub Secrets ekle:
+      #   HF_TOKEN     → Hugging Face write token
+      #   HF_USERNAME  → Hugging Face kullanıcı adın (örnek: drridvang3)
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_USERNAME: ${{ secrets.HF_USERNAME }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_USERNAME" ]; then
+            echo "HF_TOKEN or HF_USERNAME is missing; skipping sync."
+            exit 0
+          fi
+
+          git config --global user.email "github-actions@users.noreply.github.com"
+          git config --global user.name "github-actions"
+
+          rm -rf /tmp/hf-space
+          git clone https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/spaces/${HF_USERNAME}/ai /tmp/hf-space
+          rsync -a --delete --exclude '.git' ./ /tmp/hf-space/
+          cd /tmp/hf-space
+          git add -A
+          git commit -m "Sync from GitHub" || exit 0
+          git push
